@@ -31,8 +31,7 @@ local function get_dap_layout()
 		},
 		{
 			elements = {
-				{ id = "repl", size = 0.5 },
-				{ id = "console", size = 0.5 },
+				{ id = "repl", size = 1 },
 			},
 			size = bottom_size,
 			position = "bottom",

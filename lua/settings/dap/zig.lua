@@ -1,4 +1,5 @@
 local dap = require("dap")
+local dap_session = require("dap.session")
 local dap_utils = require("dap.utils")
 
 local function run_command(command)
@@ -28,16 +29,39 @@ local function build_current_test_binary()
 	return outfile
 end
 
+if not dap_session.zig_repl_evaluation_patched then
+	local evaluate = dap_session.evaluate
+	dap_session.zig_repl_evaluation_patched = true
+	dap_session.evaluate = function(session, args, callback)
+		local config = session.config or {}
+		local is_zig_repl_evaluation = type(args) == "table"
+			and config.language == "zig"
+			and args.context == "repl"
+			and type(args.expression) == "string"
+			and vim.startswith(args.expression, "?")
+
+		if not is_zig_repl_evaluation then return evaluate(session, args, callback) end
+
+		local expression = vim.deepcopy(args)
+		expression.context = "watch"
+		expression.expression = expression.expression:sub(2)
+
+		return evaluate(session, expression, callback)
+	end
+end
+
 dap.configurations.zig = {
 	{
 		name = "Launch executable",
 		type = "codelldb",
 		request = "launch",
+		language = "zig",
 		program = function()
 			return prompt_executable(vim.fn.getcwd() .. "/")
 		end,
 		cwd = "${workspaceFolder}",
 		stopOnEntry = false,
+		expressions = "simple",
 		args = {},
 		runInTerminal = false,
 	},
@@ -45,9 +69,11 @@ dap.configurations.zig = {
 		name = "Build and launch executable",
 		type = "codelldb",
 		request = "launch",
+		language = "zig",
 		program = build_and_prompt_binary,
 		cwd = "${workspaceFolder}",
 		stopOnEntry = false,
+		expressions = "simple",
 		args = {},
 		runInTerminal = false,
 	},
@@ -55,11 +81,13 @@ dap.configurations.zig = {
 		name = "Launch executable with arguments",
 		type = "codelldb",
 		request = "launch",
+		language = "zig",
 		program = function()
 			return prompt_executable(vim.fn.getcwd() .. "/")
 		end,
 		cwd = "${workspaceFolder}",
 		stopOnEntry = false,
+		expressions = "simple",
 		args = function()
 			local args_string = vim.fn.input("Program arguments: ")
 			if args_string == "" then return {} end
@@ -71,6 +99,8 @@ dap.configurations.zig = {
 		name = "Attach to process",
 		type = "codelldb",
 		request = "attach",
+		language = "zig",
+		expressions = "simple",
 		pid = dap_utils.pick_process,
 		args = {},
 	},
@@ -78,9 +108,11 @@ dap.configurations.zig = {
 		name = "Debug current file test",
 		type = "codelldb",
 		request = "launch",
+		language = "zig",
 		program = build_current_test_binary,
 		cwd = "${workspaceFolder}",
 		stopOnEntry = false,
+		expressions = "simple",
 		args = {},
 		runInTerminal = false,
 	},

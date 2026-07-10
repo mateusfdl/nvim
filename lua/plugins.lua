@@ -32,7 +32,9 @@ lazy.setup({
 		lazy = false,
 		priority = 1000,
 		opts = {
-			picker = {},
+			picker = {
+				ui_select = false,
+			},
 		},
 	},
 	{
