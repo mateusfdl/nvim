@@ -113,37 +113,82 @@ function M.dap()
 	nnoremap("<space>gT", ":lua require('dap-go').debug_last_test()<cr>")
 end
 
-function M.obsidian()
-	nnoremap("<leader>oo", ":Obsidian open<CR>")
-	nnoremap("<leader>os", ":Obsidian search<CR>")
-	nnoremap("<leader>on", ":Obsidian new<CR>")
-	nnoremap("<leader>oq", ":Obsidian quick_switch<CR>")
-	nnoremap("<leader>ot", ":Obsidian template notes<CR>")
-	nnoremap("<leader>oj", ":Obsidian today<CR>")
-end
-
 function M.treesitter()
-	xnoremap("af", ":lua require('nvim-treesitter-textobjects.select').select_textobject('@function.outer', 'textobjects')<cr>")
-	omap("af", ":lua require('nvim-treesitter-textobjects.select').select_textobject('@function.outer', 'textobjects')<cr>")
-	xnoremap("if", ":lua require('nvim-treesitter-textobjects.select').select_textobject('@function.inner', 'textobjects')<cr>")
-	omap("if", ":lua require('nvim-treesitter-textobjects.select').select_textobject('@function.inner', 'textobjects')<cr>")
-	xnoremap("ac", ":lua require('nvim-treesitter-textobjects.select').select_textobject('@class.outer', 'textobjects')<cr>")
-	omap("ac", ":lua require('nvim-treesitter-textobjects.select').select_textobject('@class.outer', 'textobjects')<cr>")
-	xnoremap("ic", ":lua require('nvim-treesitter-textobjects.select').select_textobject('@class.inner', 'textobjects')<cr>")
-	omap("ic", ":lua require('nvim-treesitter-textobjects.select').select_textobject('@class.inner', 'textobjects')<cr>")
+	xnoremap(
+		"af",
+		":lua require('nvim-treesitter-textobjects.select').select_textobject('@function.outer', 'textobjects')<cr>"
+	)
+	omap(
+		"af",
+		":lua require('nvim-treesitter-textobjects.select').select_textobject('@function.outer', 'textobjects')<cr>"
+	)
+	xnoremap(
+		"if",
+		":lua require('nvim-treesitter-textobjects.select').select_textobject('@function.inner', 'textobjects')<cr>"
+	)
+	omap(
+		"if",
+		":lua require('nvim-treesitter-textobjects.select').select_textobject('@function.inner', 'textobjects')<cr>"
+	)
+	xnoremap(
+		"ac",
+		":lua require('nvim-treesitter-textobjects.select').select_textobject('@class.outer', 'textobjects')<cr>"
+	)
+	omap(
+		"ac",
+		":lua require('nvim-treesitter-textobjects.select').select_textobject('@class.outer', 'textobjects')<cr>"
+	)
+	xnoremap(
+		"ic",
+		":lua require('nvim-treesitter-textobjects.select').select_textobject('@class.inner', 'textobjects')<cr>"
+	)
+	omap(
+		"ic",
+		":lua require('nvim-treesitter-textobjects.select').select_textobject('@class.inner', 'textobjects')<cr>"
+	)
 
-	nnoremap("]m", ":lua require('nvim-treesitter-textobjects.move').goto_next_start('@function.outer', 'textobjects')<cr>")
-	xnoremap("]m", ":lua require('nvim-treesitter-textobjects.move').goto_next_start('@function.outer', 'textobjects')<cr>")
+	nnoremap(
+		"]m",
+		":lua require('nvim-treesitter-textobjects.move').goto_next_start('@function.outer', 'textobjects')<cr>"
+	)
+	xnoremap(
+		"]m",
+		":lua require('nvim-treesitter-textobjects.move').goto_next_start('@function.outer', 'textobjects')<cr>"
+	)
 	omap("]m", ":lua require('nvim-treesitter-textobjects.move').goto_next_start('@function.outer', 'textobjects')<cr>")
-	nnoremap("]]", ":lua require('nvim-treesitter-textobjects.move').goto_next_start('@class.outer', 'textobjects')<cr>")
-	xnoremap("]]", ":lua require('nvim-treesitter-textobjects.move').goto_next_start('@class.outer', 'textobjects')<cr>")
+	nnoremap(
+		"]]",
+		":lua require('nvim-treesitter-textobjects.move').goto_next_start('@class.outer', 'textobjects')<cr>"
+	)
+	xnoremap(
+		"]]",
+		":lua require('nvim-treesitter-textobjects.move').goto_next_start('@class.outer', 'textobjects')<cr>"
+	)
 	omap("]]", ":lua require('nvim-treesitter-textobjects.move').goto_next_start('@class.outer', 'textobjects')<cr>")
-	nnoremap("[m", ":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@function.outer', 'textobjects')<cr>")
-	xnoremap("[m", ":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@function.outer', 'textobjects')<cr>")
-	omap("[m", ":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@function.outer', 'textobjects')<cr>")
-	nnoremap("[[", ":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@class.outer', 'textobjects')<cr>")
-	xnoremap("[[", ":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@class.outer', 'textobjects')<cr>")
-	omap("[[", ":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@class.outer', 'textobjects')<cr>")
+	nnoremap(
+		"[m",
+		":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@function.outer', 'textobjects')<cr>"
+	)
+	xnoremap(
+		"[m",
+		":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@function.outer', 'textobjects')<cr>"
+	)
+	omap(
+		"[m",
+		":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@function.outer', 'textobjects')<cr>"
+	)
+	nnoremap(
+		"[[",
+		":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@class.outer', 'textobjects')<cr>"
+	)
+	xnoremap(
+		"[[",
+		":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@class.outer', 'textobjects')<cr>"
+	)
+	omap(
+		"[[",
+		":lua require('nvim-treesitter-textobjects.move').goto_previous_start('@class.outer', 'textobjects')<cr>"
+	)
 
 	nnoremap("+", ":lua require('settings.treesitter').init_selection()<cr>")
 	xnoremap("+", ":lua require('settings.treesitter').node_incremental()<cr>")
@@ -162,7 +207,6 @@ function M.setup()
 	M.theme()
 	M.tdw()
 	M.dap()
-	M.obsidian()
 	M.treesitter()
 end
 

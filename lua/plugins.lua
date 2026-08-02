@@ -203,19 +203,6 @@ lazy.setup({
 		end,
 	},
 	{
-		"obsidian-nvim/obsidian.nvim",
-		version = "*",
-		lazy = true,
-		event = {
-			"BufReadPre " .. vim.fn.getenv("NOTES_VAULT") .. "/**/*.md",
-			"BufNewFile " .. vim.fn.getenv("NOTES_VAULT") .. "/**/*.md",
-		},
-		cmd = { "Obsidian" },
-		config = function()
-			require("settings.obsidian")
-		end,
-	},
-	{
 		"wakatime/vim-wakatime",
 		event = "VeryLazy",
 		config = function()
