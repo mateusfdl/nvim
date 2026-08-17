@@ -38,6 +38,8 @@ M.languages = {
 	"ocaml",
 	"ocaml_interface",
 	"ocamllex",
+	"wgsl",
+	"glsl",
 }
 
 vim.schedule(function()

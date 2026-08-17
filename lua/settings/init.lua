@@ -54,6 +54,7 @@ function M.setup()
 	M.lua_auto_cmds()
 	require("settings.cpp")
 	require("settings.cmake")
+	require("settings.rust")
 end
 
 return M

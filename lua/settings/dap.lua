@@ -5,6 +5,7 @@ require("settings.dap.go")
 require("settings.dap.node")
 require("settings.dap.lua")
 require("settings.dap.cpp")
+require("settings.dap.rust")
 require("settings.dap.zig")
 require("settings.dap.ocaml")
 

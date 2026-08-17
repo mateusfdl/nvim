@@ -4,20 +4,15 @@ M.cmd = { vim.fn.stdpath("data") .. "/mason/bin/rust-analyzer" }
 
 M.settings = {
 	["rust-analyzer"] = {
-		assist = {
-			importEnforceGranularity = true,
-			importPrefix = "crate",
-		},
 		cargo = {
-			allFeatures = true,
+			targetDir = true,
 		},
-		checkOnSave = {
+		check = {
 			command = "clippy",
 		},
-		inlayHints = {
-			lifetimeElisionHints = {
-				enable = false,
-				useParameterNames = true,
+		imports = {
+			granularity = {
+				enforce = true,
 			},
 		},
 	},
@@ -33,6 +28,9 @@ M.on_attach = function(_, bufnr)
 	end, opts)
 	vim.keymap.set("n", "<leader>rc", function()
 		vim.cmd("!cargo check")
+	end, opts)
+	vim.keymap.set("n", "<leader>rl", function()
+		vim.cmd("!cargo clippy --all-targets")
 	end, opts)
 end
 

@@ -9,6 +9,7 @@ require("conform").setup({
 		c = { "clangd" },
 		cpp = { "clangd" },
 		go = { "gofmt" },
+		rust = { "rustfmt" },
 		zig = { "zig_fmt" },
 		qml = { "qmlformat" },
 		nix = { "nixfmt" },
