@@ -26,8 +26,15 @@ end
 local function build_current_test_binary()
 	local file = vim.fn.expand("%:p")
 	local outfile = vim.fn.tempname()
-	run_command({ "zig", "test", file, "-femit-bin=" .. outfile })
+	run_command({ "zig", "test", file, "-fllvm", "-femit-bin=" .. outfile })
 	return outfile
+end
+
+local function build_and_prompt_test_binary()
+	local step = vim.fn.input("Build step: ", "test-bin")
+	if step == "" then error("Build step is required") end
+	run_command({ "zig", "build", step })
+	return prompt_executable(vim.fn.getcwd() .. "/zig-out/bin/")
 end
 
 if not dap_session.zig_repl_evaluation_patched then
@@ -111,6 +118,18 @@ dap.configurations.zig = {
 		request = "launch",
 		language = "zig",
 		program = build_current_test_binary,
+		cwd = "${workspaceFolder}",
+		stopOnEntry = false,
+		expressions = "simple",
+		args = {},
+		runInTerminal = false,
+	},
+	{
+		name = "Build and debug test binary",
+		type = "codelldb",
+		request = "launch",
+		language = "zig",
+		program = build_and_prompt_test_binary,
 		cwd = "${workspaceFolder}",
 		stopOnEntry = false,
 		expressions = "simple",
