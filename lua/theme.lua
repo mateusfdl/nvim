@@ -4,8 +4,10 @@ vim.g.theme_cache = vim.fn.stdpath("cache") .. "/themes/cache/"
 local switch_theme_mode = vim.fn.expand("~/scripts/switch-theme-mode")
 
 M.switch_theme = function(theme)
+	vim.api.nvim_exec_autocmds("ColorSchemePre", { modeline = false, pattern = theme })
 	vim.g.nvim_theme = theme
 	M.reload_theme()
+	vim.api.nvim_exec_autocmds("ColorScheme", { modeline = false, pattern = theme })
 end
 
 M.switch_global_theme = function()
