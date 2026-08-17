@@ -1,6 +1,7 @@
 local dap = require("dap")
 local dap_session = require("dap.session")
 local dap_utils = require("dap.utils")
+require("settings.dap.codelldb")
 
 local function run_command(command)
 	local result = vim.fn.system(command)
