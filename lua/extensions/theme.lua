@@ -29,7 +29,9 @@ function M.switcher()
 	require("snacks").picker.select(get_themes(), {
 		prompt = "Themes",
 	}, function(theme)
-		if not theme then return end
+		if not theme then
+			return
+		end
 		apply_theme(theme)
 	end)
 end

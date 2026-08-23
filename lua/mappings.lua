@@ -13,6 +13,7 @@ function M.system()
 	noremap("<esc>", "<esc>:nohl<CR><esc>")
 	nnoremap("<leader>cf", '<cmd>let @+ = expand("%")<CR>')
 	nnoremap("<leader>cp", '<cmd>let @+ = expand("%:p")<CR>')
+  nnoremap("<leader>ts", ':lua require("extensions.theme").switcher()<CR>')
 end
 
 function M.buffers()

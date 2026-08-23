@@ -46,7 +46,9 @@ function M.help_tags()
 	vim.ui.select(vim.fn.getcompletion("", "help"), {
 		prompt = "Help",
 	}, function(item)
-		if not item then return end
+		if not item then
+			return
+		end
 		vim.cmd.help(item)
 	end)
 end
@@ -66,7 +68,9 @@ function M.git_status()
 	vim.ui.select(entries, {
 		prompt = "Git status",
 	}, function(item)
-		if not item then return end
+		if not item then
+			return
+		end
 		local path = item:sub(4):gsub("^.* %-> ", "")
 		vim.cmd.edit(vim.fn.fnameescape(path))
 	end)
@@ -87,15 +91,25 @@ function M.git_stash()
 	vim.ui.select(stashes, {
 		prompt = "Git stashes",
 	}, function(item)
-		if not item then return end
+		if not item then
+			return
+		end
 		local stash = item:match("^([^:]+)")
-		if not stash then return end
+		if not stash then
+			return
+		end
 		vim.cmd.tabnew()
 		vim.bo.buftype = "nofile"
 		vim.bo.bufhidden = "wipe"
 		vim.bo.swapfile = false
 		vim.api.nvim_buf_set_name(0, "git stash show " .. stash)
-		vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.fn.systemlist({ "git", "stash", "show", "--stat", "--patch", stash }))
+		vim.api.nvim_buf_set_lines(
+			0,
+			0,
+			-1,
+			false,
+			vim.fn.systemlist({ "git", "stash", "show", "--stat", "--patch", stash })
+		)
 		vim.bo.modified = false
 	end)
 end
