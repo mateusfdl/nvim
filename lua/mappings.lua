@@ -13,7 +13,7 @@ function M.system()
 	noremap("<esc>", "<esc>:nohl<CR><esc>")
 	nnoremap("<leader>cf", '<cmd>let @+ = expand("%")<CR>')
 	nnoremap("<leader>cp", '<cmd>let @+ = expand("%:p")<CR>')
-  nnoremap("<leader>ts", ':lua require("extensions.theme").switcher()<CR>')
+	nnoremap("<leader>ts", ':lua require("extensions.theme").switcher()<CR>')
 end
 
 function M.buffers()
@@ -88,10 +88,6 @@ end
 
 function M.theme()
 	nnoremap("<leader>tm", ":lua require('theme').switch_global_theme()<CR>")
-end
-
-function M.tdw()
-	nnoremap("<leader>tw", ":Tdw<CR>")
 end
 
 function M.dap()
@@ -206,7 +202,6 @@ function M.setup()
 	M.gitsigns()
 	M.lsp_diagnostic()
 	M.theme()
-	M.tdw()
 	M.dap()
 	M.treesitter()
 end
