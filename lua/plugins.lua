@@ -208,7 +208,21 @@ lazy.setup({
 			require("wakatime").setup({ plugin_name = "vim-wakatime" })
 		end,
 	},
+	{
+		"xvzc/chezmoi.nvim",
+		cmd = {
+			"ChezmoiList",
+			"ChezmoiEdit",
+			"DotfilesList",
+			"DotfilesEdit",
+		},
+		dependencies = { "nvim-lua/plenary.nvim" },
+		event = "VeryLazy",
+		config = function()
+			require("settings.chezmoi")
+			require("extensions.dotfiles").setup()
+		end,
+	},
 }, require("settings.lazy-setup"))
 
 require("extensions.zettelkasten").setup()
-require("tdw").setup()
