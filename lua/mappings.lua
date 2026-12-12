@@ -192,6 +192,10 @@ function M.treesitter()
 	xnoremap("-", ":lua require('settings.treesitter').node_decremental()<cr>")
 end
 
+function M.macros()
+	nnoremap("<leader>md", require("extensions.macros").append_date)
+end
+
 function M.setup()
 	M.system()
 	M.search()
@@ -204,6 +208,7 @@ function M.setup()
 	M.theme()
 	M.dap()
 	M.treesitter()
+  M.macros()
 end
 
 return M
